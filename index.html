@@ -267,6 +267,17 @@ const EX=[
  steps:['Настрой сиденье: ручки на уровне середины груди. Стопы на полу.','Спина у спинки, плечи свободно опущены, запястья ровные, взгляд вперёд.','Выжми ручки вперёд до почти прямых рук.','Медленно верни до комфортной глубины, без удара грузом.'],
  err:'плечи уходят вперёд и вверх, спина отрывается от спинки.',
  note:'Для шеи: голова у спинки или нейтрально, не тянуться вперёд.',q:'жим от груди в тренажере сидя техника'},
+{id:'lateral',name:'Махи гантелями в стороны',tags:['Жена'],dose:['Жена: сначала подход без гантелей, затем 1–2 × 10–12 с 1 кг, если шея спокойна'],
+ P0:{t:180,a1:12,r1:8,a2:-12,r2:-8,l1:6,s1:0,l2:-6,s2:0,pin:['p',120,108]},P1:{t:180,a1:86,r1:92,a2:-86,r2:-92,l1:6,s1:0,l2:-6,s2:0,pin:['p',120,108]},
+ eq:(a,b)=>`<circle class="eqg" cx="${a.w1[0]}" cy="${a.w1[1]}" r="6"/><circle class="eqg" cx="${a.w2[0]}" cy="${a.w2[1]}" r="6"/><circle class="eqf" cx="${b.w1[0]}" cy="${b.w1[1]}" r="6"/><circle class="eqf" cx="${b.w2[0]}" cy="${b.w2[1]}" r="6"/>`+F+T(12,22,'вид спереди'),ar:arr(205,110,205,74)+arr(35,110,35,74),
+ steps:['Встань прямо, стопы на ширине таза, гантели у бёдер, локти чуть согнуты.','Голова прямо, плечи опущены, не поднимай их к ушам.','Плавно разведи руки в стороны до уровня плеч, не выше. Ведут локти.','Медленно опусти, 2–3 секунды.'],
+ err:'раскачиваться корпусом, поднимать руки выше плеч, пожимать плечами.',
+ note:'Для шеи: начинать без веса. Если боль в шее нарастает — пропустить упражнение. Жим над головой пока не делаем.',q:'махи гантелями в стороны техника'},
+{id:'reverse',name:'Обратные разведения в тренажёре',sub:'«Бабочка» наоборот: сидя лицом к спинке',tags:['Жена'],dose:['Жена: 1 × 12–15, лёгкий вес'],
+ raw:`<rect class="eqf" x="96" y="70" width="48" height="10" rx="4"/><path class="eqt" d="M120 80V112"/><path class="g0" d="M98 118L106 62M142 118L134 62" style="stroke:var(--ghost);stroke-width:7"/><circle class="eqg" cx="106" cy="60" r="6"/><circle class="eqg" cx="134" cy="60" r="6"/><path d="M98 118L48 110M142 118L192 110" style="stroke:var(--act);stroke-width:8"/><circle class="eqf" cx="46" cy="110" r="6"/><circle class="eqf" cx="194" cy="110" r="6"/><path d="M92 120H148" style="stroke:var(--act);stroke-width:9"/><circle cx="120" cy="126" r="13" style="fill:var(--act)"/>${arrQ(100,52,62,58,52,94)}${arrQ(140,52,178,58,188,94)}${T(12,22,'вид сверху')}`,
+ steps:['Настрой сиденье: ручки на уровне плеч. Сядь лицом к спинке, грудь прижата к упору.','Возьмись за ручки перед собой, локти чуть согнуты.','Разведи руки в стороны и назад до линии корпуса, сводя лопатки.','Медленно верни вперёд.'],
+ err:'тянуть плечами вверх, отрывать грудь от упора, рывки.',
+ note:'Задняя часть плеча и осанка. Голова прямо. Если шея отзывается — пропустить.',q:'обратные разведения в тренажере бабочка задняя дельта техника'},
 {id:'row',name:'Горизонтальная тяга с упором грудью',tags:['Ср','Жена'],dose:['Он, Ср: можно вместо австралийских, 2 × 10–12','Жена: вместо верхнего блока, если тот отдаёт в шею, с теми же подходами'],
  P0:{t:178,a1:88,r1:88,l1:90,s1:0,pin:['p',95,140]},P1:{t:178,a1:-35,r1:80,l1:90,s1:0,pin:['p',95,140]},
  eq:(a,b)=>`<rect class="eqf" x="103" y="90" width="9" height="40" rx="3"/><path class="eq" d="M107 130V148M80 148H118M100 148V172"/>`+handles(a,b)+F,ar:arr(150,78,122,78),
@@ -277,8 +288,9 @@ const EX=[
 
 const enc=encodeURIComponent;
 function card(e){
-  const a=e.P0?pose(e.P0):null,b=pose(e.P1);
-  const svg=`<svg viewBox="0 0 240 180" role="img" aria-label="${e.name}: схема движения">${e.eq(a,b)}${a?man(a,'g0'):''}${man(b,'g1')}${e.ar}</svg>`;
+  let body;
+  if(e.raw)body=e.raw;else{const a=e.P0?pose(e.P0):null,b=pose(e.P1);body=`${e.eq(a,b)}${a?man(a,'g0'):''}${man(b,'g1')}${e.ar}`;}
+  const svg=`<svg viewBox="0 0 240 180" role="img" aria-label="${e.name}: схема движения">${body}</svg>`;
   return `<article class="card" data-tags="${e.tags.join(' ')}" id="${e.id}"><div class="pic">${svg}</div><div class="txt"><h3>${e.name}</h3>${e.sub?`<p class="sub">${e.sub}</p>`:''}<p class="dose">${e.dose.map(d=>`<span>${d}</span>`).join('')}</p><ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol><p class="err"><b>Частые ошибки:</b> ${e.err}</p>${e.note?`<p class="note">${e.note}</p>`:''}<p class="vid">Видео: <a href="https://www.youtube.com/results?search_query=${enc(e.q)}" target="_blank" rel="noopener">YouTube</a> · <a href="https://rutube.ru/search/?query=${enc(e.q)}" target="_blank" rel="noopener">Rutube</a></p></div></article>`;
 }
 const grid=document.getElementById('grid'),count=document.getElementById('count'),chips=document.getElementById('chips');
