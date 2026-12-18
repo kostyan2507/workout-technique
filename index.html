@@ -4,62 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Техника упражнений</title>
-<meta name="claude:search" content="Карточки с техникой упражнений для зала и турника: схематичный человечек показывает начало и конец движения, рядом шаги выполнения, частые ошибки и ссылки на видео. Фильтры по дням тренировок и общие правила нагрузки. Похоже на инструкционные таблички на тренажёрах.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#172725">
+<meta name="apple-mobile-web-app-title" content="Тренировки">
+<title>Тренировки · План на неделю</title>
 <style>
-/* VOICE everyday, a gym companion read on a phone between sets
-   IDEA the instruction placard on a gym machine: diagram + numbered steps
-   PICTURE each card's stick figure: grey start pose, orange end pose, arrow
-   COLOUR white or near-black ground, safety orange accent, steel grey equipment
-   TYPE Barlow Condensed for names, Barlow for text
-   LAYOUT orange title band, filter chips, rules strip, grid of placards; one column on phones */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#121519,#eceef1);--mute:light-dark(#545c66,#a3abb5);--card:light-dark(#f3f4f6,#1a1d21);--line:light-dark(#dfe2e6,#2b3036);--ghost:light-dark(#b9bfc7,#505760);--act:light-dark(#f2470f,#ff6a3a);--eq:light-dark(#68717c,#8d96a1);--band:#ff5a1f;--bandink:#14100d;--note:light-dark(#fff1ea,#2a1c16)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{--ink:#172725;--mute:#53635f;--bg:#f4f5f0;--card:white;--line:#dce1db;--act:#d24c24;--note:#fff1dd;--eq:#64756f;--ghost:#bfcac6;--green:#006556;--lime:#def78e}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-header{background:var(--band);color:var(--bandink)}
-.hd{max-width:1240px;margin:0 auto}
-h1{font:700 clamp(36px,6vw,56px)/1.02 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0 0 10px}
-header p{margin:0;max-width:60ch;font-size:17px}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
-.chips{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
-.chips button{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips button:focus-visible,a:focus-visible{outline:3px solid var(--act);outline-offset:2px}
-.count{align-self:center;color:var(--mute);font-size:15px;margin-left:auto}
-.rules{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px 28px;padding-bottom:0}
-.rules h2{font:700 21px/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px}
-.rules p{margin:0 0 6px;font-size:15px}
-.legend{display:flex;flex-direction:column;gap:6px;font-size:15px}
-.legend span{display:flex;align-items:center;gap:10px}
-.legend i{display:inline-block;width:30px;height:7px;border-radius:4px;flex:none}
-.lg0{background:var(--ghost)}
-.lg1{background:var(--act)}
-.lg2{background:var(--act);opacity:.45}
-main{max-width:1240px;margin:0 auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
-.card{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.pic{background:var(--bg);margin:10px 10px 0;border-radius:10px}
-.pic svg{display:block;width:100%;height:auto}
-.txt{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-h3{font:700 27px/1.05 "Barlow Condensed",sans-serif;margin:0}
-.sub{margin:-4px 0 0;color:var(--mute);font-size:15px}
-.dose{margin:0;font-weight:600}
-.dose span{display:block}
-ol{margin:2px 0 0;padding-left:22px}
-li{margin:3px 0}
-.err,.note{margin:0;font-size:15px}
-.err b{font-weight:600}
-.note{background:var(--note);border-radius:8px;padding:8px 10px}
-.vid{margin:auto 0 0;padding-top:6px;font-size:15px;color:var(--mute)}
-a{color:var(--act);font-weight:600}
-footer{color:var(--mute);font-size:15px;max-width:1240px;margin:0 auto}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+html{scroll-padding-top:80px}
+header,nav{background:var(--ink);color:#fff}
+.wrap,main,footer{max-width:780px;padding:0 18px;margin:auto}
+header .wrap,.line,.row,.title,.tools,nav .wrap,summary,.meter{display:flex;align-items:center;gap:10px}
+header .wrap,.line,.meter{justify-content:space-between}
+header .wrap{padding-top:14px;padding-bottom:8px;font-size:19px;font-weight:750;letter-spacing:-.4px}
+button,input,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;font-weight:650;min-height:44px;padding:0 10px}
+summary{font-weight:650;min-height:46px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:auto;font-size:21px;font-weight:400}
+details[open]>summary:after{content:"−"}
+a{color:var(--green);font-weight:650}
+nav{position:sticky;top:0;z-index:3}
+nav .wrap{gap:4px;padding-block:6px 12px}
+nav button{flex:1;font-size:15px;border-radius:12px;color:#d4dfdc}
+nav button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.brand{display:flex;align-items:center;gap:9px}
+#all{border:1px solid #53635f;border-radius:22px;font-size:14px;padding:0 14px}
+.hero{background:#ffb574;position:relative;overflow:hidden;border-radius:20px;margin-top:18px;padding:21px}
+.hero svg{position:absolute;width:175px;right:-12px;top:50%;transform:translateY(-50%) rotate(-24deg)}
+.hero>div{position:relative;width:65%}
+.kicker,.num,.label{font-weight:750;letter-spacing:1.2px;text-transform:uppercase;font-size:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,5.5vw,39px);letter-spacing:-1.3px;line-height:1.07;margin:9px 0}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.5px}
+h3{font-size:19px;line-height:1.24;letter-spacing:-.35px}
+.intro{margin:16px 2px 12px}
+.panel,.station,.card{background:white;border:1px solid var(--line);border-radius:17px}
+.panel,.station{padding:0 16px}
+.panel{margin-bottom:12px}
+.panel p,details p,.txt p{margin-bottom:10px}
+.panel p,.hint,.small,footer,.sub,.vid,.err{font-size:15px;color:var(--mute)}
+.panel p:last-child{margin-bottom:16px}
+.switch{display:flex;background:#e2e8de;border-radius:14px;padding:4px;margin-top:18px}
+.switch button{border-radius:11px;flex:1;font-size:15px}
+.switch button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #1227211c}
+.small{margin:8px 2px}
+.meter{margin:19px 2px 8px;font-size:14px;font-weight:700}
+.track{background:#dae1da;border-radius:5px;height:6px;overflow:hidden;margin-bottom:16px}
+.fill{background:var(--green);height:100%;transition:width .2s}
+.station{margin-bottom:13px;padding-top:16px;break-inside:avoid}
+.num{background:var(--ink);color:var(--lime);border-radius:9px;min-width:34px;text-align:center;line-height:34px;font-size:14px}
+.done .num,.set[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.done{border-color:#7eb9a3}
+.hint{margin:10px 0 12px}
+.row{margin:6px 0;gap:8px}
+.label{padding:4px 7px;border-radius:7px;letter-spacing:.2px;text-align:center;min-width:44px;background:#d9ede8;color:#13594c}
+.she{background:#f1e4ff;color:#6f3991}
+.dose{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.sets{margin-left:auto;display:flex;gap:5px}
+.setPlus{width:40px;border-radius:12px;border:1px dashed #8ca49b;color:var(--green)}
+.set{width:44px;border-radius:12px;background:#f7f9f6;border:1px solid #d5ded8}
+.tools{border-top:1px solid var(--line);margin-top:12px;justify-content:space-between;gap:4px}
+.tools button,.reset{color:var(--green);font-size:14px;padding:0 3px}
+.tools button[aria-expanded=true]{text-decoration:underline}
+textarea,input{font-size:16px;padding:10px;border:1px solid #aebfb7;border-radius:10px;width:100%;background:#fafbf8;margin:6px 0 12px}
+textarea{resize:vertical;display:block}
+dialog{background:var(--bg);border:none;border-radius:20px;padding:0;width:min(560px,95vw);max-height:88dvh;color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:#081917a8}
+body:has(dialog[open]){overflow:hidden}
+dialog .line{position:sticky;top:0;padding:9px 14px;background:var(--ink);color:white;z-index:2}
+#close{font-size:24px;width:44px}
+#content{padding:14px}
+.card{margin:10px 0;overflow:hidden}
+.pic{max-width:300px;background:#f6f7f3;margin:10px auto;border-radius:10px}
+.pic svg{width:100%;display:block}
+.txt{padding:10px 17px}
+.txt h3{margin-bottom:10px}
+ol{padding-left:22px}
+li{margin:5px 0}
+.note{background:var(--note);padding:10px;border-radius:8px}
+.libraryItem{display:block;width:100%;text-align:left;background:white;border-radius:10px;margin:6px 0;padding:10px}
+.end{margin:18px 0}
+footer{padding-bottom:40px}
+footer p{margin:10px 0}
+@media(max-width:540px){
+ .wrap,main,footer{padding-inline:13px}
+ .hero{margin-top:13px;padding:17px}
+ .hero svg{width:40%;right:-2%}
+ .hero>div{width:62%}.hero .kicker{letter-spacing:.5px}
+ .hero p{font-size:14px}
+ .station{padding-inline:13px}
+ nav button{padding:0 3px;font-size:14px}
+}
+@media(max-width:370px){.sets{gap:4px}.setPlus,.set{width:36px;padding:0}.row{gap:5px}.dose{font-size:15px}.label{min-width:36px;padding:4px}.hero svg{width:35%}nav button{font-size:13px}}
+
 svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .g0 path{stroke:var(--ghost);stroke-width:6}
 .g0 circle{fill:var(--ghost)}
@@ -71,56 +111,34 @@ svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .eqf{fill:var(--eq)}
 .eqg{fill:var(--ghost)}
 .arr path{stroke:var(--ink);stroke-width:2.5}
-.lbl{font:600 13px Barlow,sans-serif;fill:var(--mute)}
-[hidden]{display:none!important}
-@media(max-width:720px){.count{width:100%;margin-left:0}}
-@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;padding:10px 0}.chips button{flex:none}h3{font-size:25px}}
+.lbl{font:600 13px system-ui,sans-serif;fill:var(--mute)}
 </style>
 </head>
 <body>
-<header class="band">
-  <div class="hd">
-    <h1>Техника упражнений</h1>
-    <p>Схемы к плану тренировок v2. Что непонятно, покажите тренеру DDX на вводной тренировке.</p>
-  </div>
-</header>
-<nav class="band" style="padding-block:0">
-  <div class="chips" id="chips">
-    <button data-f="all" aria-pressed="true">Все</button>
-    <button data-f="Пн" aria-pressed="false">Он · Пн</button>
-    <button data-f="Ср" aria-pressed="false">Он · Ср</button>
-    <button data-f="Пт" aria-pressed="false">Он · Пт</button>
-    <button data-f="Жена" aria-pressed="false">Жена</button>
-    <button data-f="Утро" aria-pressed="false">Утро</button>
-    <span class="count" id="count"></span>
-  </div>
-</nav>
-<section class="band rules">
-  <div>
-    <h2>Как читать схемы</h2>
-    <div class="legend">
-      <span><i class="lg0"></i>начало движения</span>
-      <span><i class="lg1"></i>конец движения или поза для удержания</span>
-      <span><i class="lg2"></i>дальняя рука или нога</span>
-    </div>
-  </div>
-  <div>
-    <h2>Нагрузка</h2>
-    <p>Подход заканчивай с запасом. Ему первые 2 недели — 3–4 повтора в запасе, потом 2–3. Ей — 4–5. Пример: сделала 8, а могла бы ещё 4–5 с той же техникой.</p>
-    <p>Прибавляй что-то одно (повтор, подход, вес, секунды) после двух хорошо перенесённых одинаковых тренировок.</p>
-  </div>
-  <div>
-    <h2>Если болит</h2>
-    <p>Боль усиливается во время упражнения — закончи его. На следующий день хуже обычного — снизь нагрузку или замени движение.</p>
-    <p>Частая боль в пояснице или шее — повод планово сходить к врачу.</p>
-  </div>
-  <div>
-    <h2>Вместе в выходной</h2>
-    <p>Перенесите его Пн или Ср на выходной. Откройте фильтр его дня и «Жена». Порядок станций: тяга → ноги → жим → ягодицы → корпус.</p>
-  </div>
+<header><div class="wrap"><div class="brand"><svg width="30" height="28" viewBox="0 0 32 28" aria-hidden="true"><path style="stroke:#def78e;stroke-width:3.5" d="M2 14H30M4 10V18M9 6V22M23 6V22M28 10V18"/></svg>Тренировки</div><button id="all">Все упражнения</button></div></header>
+<nav aria-label="Дни"><div class="wrap"><button data-day="tue">Вторник</button><button data-day="fri">Пятница</button><button data-day="sun">Воскресенье</button></div></nav>
+<main>
+<section id="day"></section>
+<section id="rules">
+<details class="panel"><summary>Как прибавлять нагрузку</summary>
+<p>Начните с «Первых занятий». Дважды пройдите один и тот же день с хорошей техникой, без усиления боли и с восстановлением к следующему занятию. Затем переходите к основному объёму постепенно, по одному дополнительному подходу за тренировку. Кнопка «+» добавляет подход только в этой строке. Чтобы вернуться к исходному числу, снова нажмите «Первые занятия». Кнопка «Основной объём» включает сразу все подходы для выбранного человека в этот день недели.</p>
+<p>Первые занятия оставляйте 3–4 чистых повтора в запасе, затем 2–3. Если при верхней границе повторов легко сделать ещё пять, на следующем пробном подходе чуть увеличьте вес или уменьшите помощь. При потере техники облегчите упражнение.</p>
+<p>После двух удачных занятий с одинаковой нагрузкой добавьте один повтор в одном подходе. Дважды достигли верхней границы во всех подходах с запасом — добавьте минимальный шаг веса и вернитесь к нижней границе. Например, после 12/12/12 с новым весом начните с 8/8/8.</p>
+<p>За раз меняйте что-то одно. Для планки добавляйте по 5 секунд до указанного предела, для перехватов — по одному переносу руки. На турнике пока без дополнительного веса и рывков. В дни зала утром пропустите отжимания и приседания.</p>
+</details>
+<details class="panel"><summary>Восстановление и боль</summary>
+<p>Если мышцы ещё болят так, что меняется движение, пропустите нагрузку на эту группу. При повторной болезненности на 3–4 дня уберите по подходу у затронутых мышц. Пропущенные подходы не надо наверстывать.</p>
+<p>При появлении или усилении боли в пояснице, шее или суставах прервите упражнение. При частых болях запланируйте осмотр врача. Пока исключите жим над головой и шраги.</p>
+<p>При новой слабости или онемении нужна срочная медицинская оценка. Если при боли в спине немеет промежность, появляются нарушения мочеиспускания, контроля кишечника или слабость в обеих ногах, вызывайте скорую.</p>
+</details>
+<details class="panel"><summary>На чём основан план</summary>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/">Обзор ACSM 2026</a> и <a href="https://www.nsca.com/education/articles/kinetic-select/determination-of-resistance-training-frequency/">рекомендации NSCA</a> по объёму, частоте и восстановлению. Подходы и повторы подобраны для этой программы.</p>
+<p>Техника по материалам <a href="https://www.acefitness.org/resources/everyone/exercise-library/154/seated-leg-press/">ACE</a>. Информация NHS о боли <a href="https://www.nhs.uk/conditions/back-pain/">в спине</a> и <a href="https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/">в шее</a>. Схемы условны. При сомнениях попросите тренера показать движение.</p>
+</details>
 </section>
-<main class="band"><div class="grid" id="grid"></div></main>
-<footer class="band" style="padding-top:0">Схемы условные: они подсказывают ход движения, но не заменяют тренера. Вис на одной руке и интервалы на гребле в плане пока отложены. План — v2 от 11.12.2026.</footer>
+</main>
+<footer><p id="privacy">Отметки обновляются каждый день. Последние записи остаются в этом браузере на устройстве. Между телефонами синхронизации нет.</p><p>План на 4 недели · 18 декабря 2026</p></footer>
+<dialog id="modal"><div class="line"><button id="back">← К списку</button><b id="heading">Техника</b><button id="close" aria-label="Закрыть">×</button></div><div id="content"></div></dialog>
 <script>
 {
 const V=(a,l)=>{const r=a*Math.PI/180;return[Math.sin(r)*l,Math.cos(r)*l]};
@@ -147,138 +165,145 @@ const hang={t:180,a1:150,r1:150,a2:-150,r2:-150,l1:4,s1:0,l2:-4,s2:0};
 const handles=(a,b)=>`<circle class="eqg" cx="${a.w1[0]}" cy="${a.w1[1]}" r="5"/><circle class="eqf" cx="${b.w1[0]}" cy="${b.w1[1]}" r="5"/>`;
 
 const EX=[
-{id:'pullup',name:'Подтягивания прямым хватом',tags:['Пн'],dose:['Он, Пн: 3 × 5–6','Недели 3–4, если поясница спокойна: быстрые 2 × 2–3 в начале Пн после разминки'],
+{id:'curl',name:'Сгибание ног сидя',
+ P0:{t:-172,a1:15,r1:18,l1:90,s1:82,pin:['p',93,122]},P1:{t:-172,a1:15,r1:18,l1:90,s1:-10,pin:['p',93,122]},
+ eq:()=>'<path class="eq" d="M75 73L84 130H119M94 130V172"/><rect class="eqf" x="100" y="106" width="21" height="9" rx="4"/><circle class="eqg" cx="151" cy="134" r="7"/><circle class="eqf" cx="111" cy="148" r="7"/>'+F,ar:arrQ(175,124,170,155,134,160),
+ steps:['Настрой спинку так, чтобы колено было на уровне оси вращения. Спину и таз прижми к опоре.','Нижний валик касается задней стороны голени чуть выше пятки. Верхний фиксирует бёдра над коленями.','Плавно согни ноги, веди пятки вниз и под сиденье. Держи голову прямо.','Медленно вернись в начало, не бросая вес.'],
+ err:'таз отрывается от сиденья, плечи тянутся к ушам, движение начинается рывком.',
+ note:'Проверь регулировку на минимальном весе, при необходимости позови тренера.',q:'сгибание ног сидя в тренажере техника'},
+
+{id:'pullup',name:'Подтягивания прямым хватом',
  P0:{...hang,pin:['w1',145,22]},P1:{...hang,a1:45,r1:165,a2:-45,r2:-165,pin:['w1',145,22]},
  eq:()=>'<path class="eq" d="M58 22H210"/>',ar:arr(205,140,205,75),
  steps:['Хват чуть шире плеч, ладони от себя. Повисни на прямых руках.','Сначала опусти плечи вниз, потом тяни локти вниз к рёбрам.','Поднимайся, пока подбородок не окажется над перекладиной. Голова в линии корпуса, без рывков.','Опускайся 2–3 секунды до прямых рук в комфортном диапазоне.'],
  err:'тянуться подбородком вперёд, не опускаться вниз, раскачиваться ногами.',
- note:'Для поясницы: ноги вместе, пресс и ягодицы слегка напряжены. Быстрые подтягивания: вверх быстро, но плавно, ноги неподвижны; вниз под контролем.',
+ note:'Для поясницы: ноги вместе, пресс и ягодицы слегка напряжены. ',
  q:'подтягивания прямым хватом техника'},
-{id:'hang',name:'Вис на перекладине',tags:['Пн'],dose:['Он, Пн: 2 × 20 с после подтягиваний'],
- P1:{...hang,pin:['w1',145,22]},eq:()=>'<path class="eq" d="M58 22H210"/>'+T(178,110,'20 с'),ar:'',
+{id:'hang',name:'Вис на перекладине',
+ P1:{...hang,pin:['w1',145,22]},eq:()=>'<path class="eq" d="M58 22H210"/>'+T(178,110,'10–20 с'),ar:'',
  steps:['Встань на устойчивую ступеньку и возьмись за перекладину: хват на ширине плеч, большой палец обхватывает её.','Сойди со ступеньки. Плечи слегка опущены, не «висят в ушах».','Дыши ровно, ноги расслаблены.','Закончи до того, как хват начнёт срываться: сначала поставь стопы на опору, потом отпусти руки.'],
  err:'висеть до срыва хвата, спрыгивать на прямые ноги.',
  note:'Если вис усиливает боль в пояснице, закончи его.',q:'активный вис на турнике техника'},
-{id:'pushup',name:'Отжимания',tags:['Пн','Утро'],dose:['Он, Пн: 2 × 15','Утром — в дни без тренировки, учитывай в общем объёме'],
+{id:'pushup',name:'Отжимания',
  P0:{t:116.6,a1:0,r1:0,l1:-63.4,s1:-63.4,pin:['w1',150,172]},P1:{t:102.4,a1:-80,r1:40,l1:-77.6,s1:-77.6,pin:['w1',150,172]},
  eq:()=>F,ar:arr(195,105,195,150),
  steps:['Ладони на полу немного шире плеч, взгляд в пол.','Тело — прямая линия от пяток до головы: слегка напряги пресс и ягодицы.','Опускай грудь до комфортной глубины. Локти уходят по диагонали назад, примерно под 45° к корпусу.','Выжми себя вверх, не теряя прямой линии.'],
  err:'таз провисает или задирается, локти разведены в стороны буквой «Т».',
  note:'Если ноет поясница, отжимайся от устойчивой скамьи: чем выше опора, тем легче.',q:'отжимания от пола правильная техника'},
-{id:'squat',name:'Приседания без веса',tags:['Утро'],dose:['Утром — в дни без тренировки, учитывай в общем объёме'],
+{id:'squat',name:'Приседания без веса',
  P0:{t:180,a1:0,r1:0,l1:0,s1:0,pin:['ft1',120,172]},P1:{t:150,a1:90,r1:90,l1:75,s1:-30,pin:['ft1',120,172]},
  eq:()=>F,ar:arr(170,95,170,135),
  steps:['Стопы чуть шире таза, носки слегка развёрнуты.','Отведи таз назад и вниз, колени идут по направлению носков.','Опускайся до удобной глубины, пятки на полу, спина ровная.','Встань, толкаясь всей стопой.'],
  err:'колени заваливаются внутрь, пятки отрываются, спина округляется.',
  note:'Руки вперёд помогают держать равновесие.',q:'приседания без веса правильная техника'},
-{id:'lunge',name:'Выпады назад',tags:['Пн'],dose:['Он, Пн: 2 × 8 на ногу'],
+{id:'lunge',name:'Выпады назад',
  P0:{t:180,a1:0,r1:0,l1:0,s1:0,pin:['ft1',130,172]},P1:{t:180,a1:0,r1:0,l1:85,s1:0,l2:-20,s2:-80,pin:['ft1',130,172]},
  eq:()=>F,ar:arr(165,100,165,135)+arr(118,186,70,186).replace('<g class="arr">','<g class="arr" transform="translate(0,-12)">'),
  steps:['Встань прямо, стопы на ширине таза.','Сделай шаг одной ногой назад: сзади опора на носок, пятка поднята.','Опускай таз вниз до удобной глубины. Передняя стопа целиком на полу, колено идёт по направлению носка.','Оттолкнись передней ногой и вернись в стойку.'],
  err:'колено заваливается внутрь, корпус падает вперёд, слишком короткий шаг.',
  note:'Для равновесия можно держаться рукой за стойку. Лёгкий наклон корпуса допустим.',q:'выпады назад техника'},
-{id:'deadbug',name:'«Мёртвый жук»',tags:['Пн','Жена','Утро'],dose:['Он, Пн: 2 × 6 на сторону','Жена: первый раз 1 × 5 на сторону, дальше 1–2 × 5–8','Утром — по желанию, если от него легче'],
+{id:'deadbug',name:'«Мёртвый жук»',
  P0:{t:-90,a1:180,r1:180,l1:180,s1:90,pin:['p',140,163]},P1:{t:-90,a1:-100,r1:-100,a2:180,r2:180,l1:180,s1:90,l2:95,s2:95,pin:['p',140,163]},
  eq:()=>F,ar:arr(80,108,52,138)+arr(190,118,212,142),
  steps:['Ляг на спину. Руки вверх к потолку, ноги согнуты под 90°, колени над тазом.','Слегка напряги живот, таз спокойно, дыши. Голова лежит на полу.','Медленно вытяни, например, правую руку за голову и левую ногу вперёд — только до высоты, на которой поясница не меняет положение.','Вернись и смени сторону.'],
  err:'поясница отрывается от пола и прогибается, спешка.',
  note:'Легче для начала: опускай только пятку согнутой ноги к полу. Голова всё время на полу — это бережёт шею.',q:'упражнение мертвый жук dead bug техника'},
-{id:'dips',name:'Брусья',tags:['Ср'],dose:['Он, Ср: 2 × 6–8, дальше по общему правилу'],
+{id:'dips',name:'Брусья',
  P0:{t:170,a1:0,r1:0,l1:-5,s1:-60,pin:['w1',130,95]},P1:{t:155,a1:-80,r1:30,l1:-10,s1:-65,pin:['w1',130,95]},
  eq:()=>'<path class="eq" d="M68 95H192M80 95V172M180 95V172"/>'+F,ar:arr(205,45,205,85),
  steps:['Упор на прямых руках, каждая кисть на своей рукояти, плечи опущены.','Корпус чуть вперёд, ноги свободно согнуты.','Опускайся, локти уходят назад. Ориентир — около 90° в локте, глубже не надо.','Выжми себя вверх до прямых рук.'],
  err:'опускаться слишком глубоко, поднимать плечи к ушам, раскачиваться.',
- note:'Если плечу больно, закончи подход и делай брусья с помощью на гравитроне в комфортной амплитуде.',q:'отжимания на брусьях техника для начинающих'},
-{id:'gravitron',name:'Брусья с помощью (гравитрон)',tags:['Ср'],dose:['Он, Ср: вместо обычных брусьев, 2 × 6–8'],
+ note:'При боли в плече прекрати упражнение.',q:'отжимания на брусьях техника для начинающих'},
+{id:'gravitron',name:'Брусья с помощью (гравитрон)',
  P0:{t:180,a1:0,r1:0,l1:0,s1:-90,pin:['w1',130,95]},P1:{t:165,a1:-80,r1:30,l1:-5,s1:-90,pin:['w1',130,95]},
  eq:(a,b)=>`<path class="eq" d="M196 14V172M196 95H118"/><rect class="eqg" x="${a.k1[0]-34}" y="${a.k1[1]+4}" width="46" height="8" rx="3"/><rect class="eqf" x="${b.k1[0]-34}" y="${b.k1[1]+4}" width="46" height="8" rx="3"/>`+F+T(54,46,'помощь'),ar:arr(40,62,40,34),
  steps:['Сначала выставь помощь: чем больше вес на тренажёре, тем легче.','Поднимись на неподвижные ступени и возьмись за ручки брусьев.','Плавно перенеси колени на подвижную площадку и делай брусья медленно.','Сходи так, как показано на табличке тренажёра; лучше один раз попросить тренера показать.'],
  err:'путать, что больший вес здесь — это легче; резко сходить с площадки.',
  note:'Площадка под коленями подталкивает вверх и снимает часть веса тела.',q:'гравитрон брусья с противовесом техника'},
-{id:'aussie',name:'Австралийские подтягивания',sub:'Подтягивания лёжа под низкой перекладиной',tags:['Ср'],dose:['Он, Ср: 2 × 10–12'],
+{id:'aussie',name:'Австралийские подтягивания',sub:'Подтягивания лёжа под низкой перекладиной',
  P0:{t:104.8,a1:-154,r1:-154,l1:-75.2,s1:-75.2,pin:['w1',150,100]},P1:{t:130.2,a1:-30,r1:160,l1:-49.8,s1:-49.8,pin:['ft1',69.5,172]},
  eq:()=>'<path class="eqt" d="M150 100V172"/><circle class="eqf" cx="150" cy="100" r="6"/>'+F,ar:arr(200,150,170,112),
  steps:['Перекладина примерно на уровне пояса: гриф Смита надёжно на крюках или закреплённый турник.','Повисни под ней на прямых руках, пятки на полу, тело прямое.','Тяни грудь к перекладине, локти назад, шея в линии корпуса.','Медленно опускайся. Чем выше перекладина, тем легче.'],
  err:'провисает таз, тянешься подбородком вместо груди.',
  note:'Тело как прямая доска: слегка напряги ягодицы, чтобы не прогибать поясницу.',q:'австралийские подтягивания техника'},
-{id:'bulgarian',name:'Болгарские выпады',sub:'Выпад на месте с задней стопой на скамье',tags:['Ср'],dose:['Он, Ср: 2 × 8 на ногу, без веса'],
+{id:'bulgarian',name:'Болгарские выпады',sub:'Выпад на месте с задней стопой на скамье',
  P0:{t:180,a1:0,r1:0,l1:20,s1:0,l2:-35,s2:-75,pin:['ft1',140,172]},P1:{t:175,a1:0,r1:0,l1:80,s1:0,l2:-15,s2:-125,pin:['ft1',140,172]},
  eq:()=>'<rect class="eqf" x="40" y="146" width="58" height="8" rx="3"/><path class="eq" d="M48 154V172M90 154V172"/>'+F,ar:arr(180,95,180,132),
  steps:['Встань спиной к скамье примерно в шаге от неё.','Положи носок задней ноги на скамью. Задняя нога лишь помогает держать равновесие.','Опускай таз вниз до удобной глубины. Вся передняя стопа на полу.','Поднимайся, толкаясь передней ногой.'],
  err:'стоять слишком близко к скамье, колено заваливается внутрь.',
  note:'Держись рукой за стойку, если качает. Корпус ровный, лёгкий наклон вперёд допустим.',q:'болгарские выпады техника'},
-{id:'bridge',name:'Ягодичный мост',tags:['Ср','Жена'],dose:['Он, Ср: 2 × 12','Жена: первый раз 1 × 10–12, дальше 1–2 × 10–12'],
+{id:'bridge',name:'Ягодичный мост',
  P0:{t:-90,a1:90,r1:90,l1:150,s1:20,pin:['ft1',137,166]},P1:{t:-60,hd:-30,a1:90,r1:90,l1:110,s1:0,pin:['ft1',137,166]},
  eq:()=>F,ar:arr(106,128,106,98),
  steps:['Ляг на спину, стопы на полу на ширине таза, пятки недалеко от ягодиц.','Руки вдоль тела.','Подними таз ягодицами до комфортной высоты, примерно до линии плечи — таз — колени.','Задержись на 1–2 секунды и медленно опустись.'],
  err:'поднимать таз выше линии и прогибаться в пояснице, толкаться носками.',
  note:'Вес на стопах и верхней части спины. Голова лежит свободно, взгляд в потолок — так спокойнее шее.',q:'ягодичный мост техника'},
-{id:'birddog',name:'«Птица-собака»',tags:['Ср','Утро'],dose:['Он, Ср: 2 × 6 на сторону','Утром — по желанию, если от неё легче'],
+{id:'birddog',name:'«Птица-собака»',
  P0:{t:115.4,a1:0,r1:0,l1:0,s1:-90,pin:['w1',150,172]},P1:{t:115.4,a1:95,r1:95,a2:0,r2:0,l1:0,s1:-90,l2:-95,s2:-95,pin:['w2',150,172]},
  eq:()=>F,ar:'',
  steps:['На четвереньках: кисти под плечами, колени под тазом, спина ровная, взгляд в пол.','Тянись, например, правой рукой вперёд и левой ногой назад — до высоты, на которой таз и поясница не меняют положение.','Таз не поворачивается и не заваливается.','Задержись на 2–3 секунды, вернись, смени сторону.'],
  err:'задирать ногу выше корпуса (прогиб в пояснице), спешка.',
  note:'Легче: двигай сначала одной рукой или одной ногой. Представь стакан воды на пояснице.',q:'упражнение птица собака техника'},
-{id:'sideplank',name:'Боковая планка',tags:['Утро'],dose:['Утром — по желанию, если от неё легче'],
+{id:'sideplank',name:'Боковая планка',
  P1:{t:104.6,a1:0,r1:90,a2:-55,r2:-105,l1:-75.4,s1:-75.4,pin:['e1',150,170]},
  eq:()=>F,ar:'',
  steps:['Ляг на бок, локоть точно под плечом, стопы одна на другой. Верхняя рука на бедре.','Подними таз, чтобы тело стало прямой линией.','Держи и дыши ровно, не заваливайся вперёд или назад.','Смени сторону.'],
  err:'таз провисает, плечо уходит к уху.',
  note:'Легче: колени согнуты и стоят на полу, прямая линия плечо — таз — колено.',q:'боковая планка с колен техника'},
-{id:'cardio',name:'Кардио в разговорном темпе',tags:['Пт'],dose:['Он, Пт: 20–30 мин, затем растяжка'],
+{id:'cardio',name:'Кардио в разговорном темпе',
  P1:{t:175,a1:-20,r1:20,a2:20,r2:60,l1:20,s1:0,l2:-20,s2:-15,pin:['ft1',132,156]},
  eq:()=>'<path class="eq" d="M40 168L204 150M196 151L186 96H160"/>',ar:'',
  steps:['Дорожка с подъёмом, велотренажёр или гребной тренажёр.','Темп такой, чтобы можно было говорить полными фразами.','После — растяжка 5–10 минут: мягко, без боли.'],
  err:'разгоняться до одышки: в этот день цель — лёгкая работа.',
- note:'План v2 не задаёт конкретный набор растяжки — делай то, что тянет приятно.',q:'ходьба на дорожке в горку для начинающих'},
-{id:'traverse',name:'Перехваты по турнику',tags:['Пт'],dose:['Он, Пт: 2 прохода (туда — один, обратно — второй)'],
+ note:'Растяжка после занятия по желанию.',q:'ходьба на дорожке в горку для начинающих'},
+{id:'traverse',name:'Перехваты по турнику',
  P0:{t:175,a1:155,r1:160,a2:-150,r2:-160,l1:20,s1:-20,l2:-10,s2:10,pin:['w1',120,24]},P1:{t:175,a1:160,r1:165,a2:-140,r2:-150,l1:15,s1:-15,l2:-15,s2:5,pin:['w1',175,24]},
  eq:()=>'<path class="eq" d="M30 24H225"/>'+F,ar:arr(112,10,190,10),
- steps:['Встань у низкой перекладины, стопы на полу: часть веса остаётся на ногах.','Шагай боком и переноси руки по одной: одна рука всегда держит перекладину.','Дойди до края и вернись обратно.','Когда станет легко — меньше опоры на ноги.'],
+ steps:['Встань у низкой перекладины, стопы на полу: часть веса остаётся на ногах.','Шагай боком и переноси руки по одной: одна рука всегда держит перекладину.','Закончи серию с запасом. Следующую выполни в обратную сторону.','Сохраняй опору ног на протяжении всей серии.'],
  err:'широкие рывки, вис до срыва хвата.',
  note:'Без раскачки корпусом — это бережёт поясницу. Основа ниндзя-спорта: на трассе так проходят рукоходы.',q:'перехваты на турнике боком лазание'},
-{id:'balance',name:'Стойка на одной ноге',tags:['Пт'],dose:['Он, Пт: 2 × 30 с на ногу','Плюс ходьба по линии: пятка перед носком'],
+{id:'balance',name:'Стойка на одной ноге',
  P1:{t:180,a1:40,r1:60,a2:-30,r2:-30,l1:25,s1:-10,l2:3,s2:0,pin:['ft2',120,172]},
  eq:()=>'<path class="eq" d="M196 20V172"/>'+F,ar:'',
  steps:['Встань у стойки или стены, опорная нога чуть согнута.','Вторую стопу немного подними над полом.','Смотри перед собой, дыши ровно.','Ходьба по линии: ставь пятку прямо перед носком другой ноги, вдоль стены.'],
  err:'смотреть под ноги, зажимать дыхание.',
  note:'Держись рядом с опорой на случай, если потеряешь равновесие.',q:'баланс на одной ноге упражнение'},
-{id:'boxjump',name:'Запрыгивания на тумбу',tags:['Ср'],dose:['Недели 3–4, если поясница спокойна: 2 × 3 в начале Ср после разминки'],
+{id:'boxjump',name:'Запрыгивания на тумбу',
  P0:{t:145,a1:-40,r1:-40,l1:70,s1:-25,pin:['ft1',75,172]},P1:{t:160,a1:110,r1:110,l1:50,s1:-20,pin:['ft1',150,130]},
  eq:()=>'<rect class="eqf" x="124" y="130" width="62" height="42" rx="3"/>'+F,ar:arrQ(70,78,98,18,128,48),
  steps:['Устойчивая низкая тумба. Высота — такая, на которую приземляешься мягко и уверенно.','Полуприсед, руки назад. Толкнись двумя ногами с маха рук.','Приземлись двумя стопами целиком на тумбу, колени мягко согнуты и смотрят по носкам.','Выпрямись и сойди вниз шагом.'],
  err:'спрыгивать с тумбы назад, приземляться на прямые ноги.',
  note:'Вниз только шагом. При боли в пояснице не делать.',q:'запрыгивания на тумбу техника для начинающих'},
-{id:'legpress',name:'Жим ногами',tags:['Жена'],dose:['Жена: первый раз 1 × 10–12, дальше 1–2 × 8–12'],
+{id:'legpress',name:'Жим ногами',
  P0:{t:-135,hd:20,a1:30,r1:30,l1:165,s1:91,pin:['p',90,140]},P1:{t:-135,hd:20,a1:30,r1:30,l1:134,s1:120,pin:['p',90,140]},
  eq:(a,b)=>{const pl=(f,o)=>`<path class="eq" d="M${(f[0]-13.6+3).toFixed(1)} ${(f[1]-17.3-2.5).toFixed(1)}L${(f[0]+13.6+3).toFixed(1)} ${(f[1]+17.3-2.5).toFixed(1)}" style="stroke-width:6;opacity:${o}"/>`;return '<path class="eq" d="M44 110L92 150H118M100 150V172"/><path class="eqt" d="M130 140L196 88"/>'+pl(a.ft1,.4)+pl(b.ft1,1)+F},ar:arr(168,140,196,118),
  steps:['Сядь, спина и таз плотно прижаты к спинке.','Стопы целиком на середине платформы, на ширине плеч.','Если есть фиксатор — сними его (как — на табличке тренажёра). Опускай платформу до глубины, на которой таз остаётся на сиденье.','Выжимай всей стопой, колени по направлению носков, без резкого выпрямления до упора.'],
  err:'таз отрывается от сиденья внизу (нагрузка на поясницу), колени сводятся внутрь.',
  note:'Для шеи: если есть подголовник, голова спокойно лежит на нём.',q:'жим ногами в тренажере техника'},
-{id:'pulldown',name:'Тяга верхнего блока к груди',tags:['Жена'],dose:['Жена: первый раз 1 × 10–12, дальше 1–2 × 8–12'],
+{id:'pulldown',name:'Тяга верхнего блока к груди',
  P0:{t:-172,a1:172,r1:172,l1:90,s1:0,pin:['p',105,140]},P1:{t:-165,a1:5,r1:172,l1:90,s1:0,pin:['p',105,140]},
  eq:(a,b)=>`<path class="eqt" d="M${a.w1[0]} 10L${b.w1[0]} ${b.w1[1]}"/><path class="eq" d="M60 10H200M84 147H128M106 147V172"/><rect class="eqf" x="118" y="${b.k1[1]-14}" width="26" height="9" rx="4"/>`+handles(a,b)+F,ar:arr(170,48,170,92),
  steps:['Сядь, валики прижимают верх бёдер. Хват чуть шире плеч.','Слегка отклонись назад и сохраняй этот наклон всё время.','Сначала опусти плечи, потом веди локти вниз и тяни гриф к верху груди до удобной глубины.','Медленно верни гриф вверх до прямых рук.'],
  err:'тянуть за голову, раскачиваться корпусом, поднимать плечи к ушам.',
  note:'Для шеи: голова в линии корпуса, взгляд вперёд, подбородок к грифу не тянуть. Если шея начинает болеть сильнее — закончи подход и в следующий раз попробуй горизонтальную тягу с упором грудью.',q:'тяга верхнего блока к груди техника'},
-{id:'chestpress',name:'Жим от груди в тренажёре',tags:['Жена'],dose:['Жена: первый раз 1 × 10–12, дальше 1–2 × 8–12'],
+{id:'chestpress',name:'Жим от груди в тренажёре',
  P0:{t:180,a1:-40,r1:80,l1:90,s1:0,pin:['p',95,140]},P1:{t:180,a1:85,r1:85,l1:90,s1:0,pin:['p',95,140]},
  eq:(a,b)=>`<path class="eq" d="M86 88V148M80 148H118M100 148V172"/>`+handles(a,b)+F,ar:arr(112,76,146,76),
  steps:['Настрой сиденье: ручки на уровне середины груди. Стопы на полу.','Спина у спинки, плечи свободно опущены, запястья ровные, взгляд вперёд.','Выжми ручки вперёд до почти прямых рук.','Медленно верни до комфортной глубины, без удара грузом.'],
  err:'плечи уходят вперёд и вверх, спина отрывается от спинки.',
  note:'Для шеи: голова у спинки или нейтрально, не тянуться вперёд.',q:'жим от груди в тренажере сидя техника'},
-{id:'lateral',name:'Махи гантелями в стороны',tags:['Жена'],dose:['Жена: сначала подход без гантелей, затем 1–2 × 10–12 с 1 кг, если шея спокойна'],
+{id:'lateral',name:'Махи гантелями в стороны',
  P0:{t:180,a1:12,r1:8,a2:-12,r2:-8,l1:6,s1:0,l2:-6,s2:0,pin:['p',120,108]},P1:{t:180,a1:86,r1:92,a2:-86,r2:-92,l1:6,s1:0,l2:-6,s2:0,pin:['p',120,108]},
  eq:(a,b)=>`<circle class="eqg" cx="${a.w1[0]}" cy="${a.w1[1]}" r="6"/><circle class="eqg" cx="${a.w2[0]}" cy="${a.w2[1]}" r="6"/><circle class="eqf" cx="${b.w1[0]}" cy="${b.w1[1]}" r="6"/><circle class="eqf" cx="${b.w2[0]}" cy="${b.w2[1]}" r="6"/>`+F+T(12,22,'вид спереди'),ar:arr(205,110,205,74)+arr(35,110,35,74),
  steps:['Встань прямо, стопы на ширине таза, гантели у бёдер, локти чуть согнуты.','Голова прямо, плечи опущены, не поднимай их к ушам.','Плавно разведи руки в стороны до уровня плеч, не выше. Ведут локти.','Медленно опусти, 2–3 секунды.'],
  err:'раскачиваться корпусом, поднимать руки выше плеч, пожимать плечами.',
  note:'Для шеи: начинать без веса. Если боль в шее нарастает — пропустить упражнение. Жим над головой пока не делаем.',q:'махи гантелями в стороны техника'},
-{id:'reverse',name:'Обратные разведения в тренажёре',sub:'«Бабочка» наоборот: сидя лицом к спинке',tags:['Жена'],dose:['Жена: 1 × 12–15, лёгкий вес'],
+{id:'reverse',name:'Обратные разведения в тренажёре',sub:'«Бабочка» наоборот: сидя лицом к спинке',
  raw:`<rect class="eqf" x="96" y="70" width="48" height="10" rx="4"/><path class="eqt" d="M120 80V112"/><path class="g0" d="M98 118L106 62M142 118L134 62" style="stroke:var(--ghost);stroke-width:7"/><circle class="eqg" cx="106" cy="60" r="6"/><circle class="eqg" cx="134" cy="60" r="6"/><path d="M98 118L48 110M142 118L192 110" style="stroke:var(--act);stroke-width:8"/><circle class="eqf" cx="46" cy="110" r="6"/><circle class="eqf" cx="194" cy="110" r="6"/><path d="M92 120H148" style="stroke:var(--act);stroke-width:9"/><circle cx="120" cy="126" r="13" style="fill:var(--act)"/>${arrQ(100,52,62,58,52,94)}${arrQ(140,52,178,58,188,94)}${T(12,22,'вид сверху')}`,
  steps:['Настрой сиденье: ручки на уровне плеч. Сядь лицом к спинке, грудь прижата к упору.','Возьмись за ручки перед собой, локти чуть согнуты.','Разведи руки в стороны и назад до линии корпуса, сводя лопатки.','Медленно верни вперёд.'],
  err:'тянуть плечами вверх, отрывать грудь от упора, рывки.',
  note:'Задняя часть плеча и осанка. Голова прямо. Если шея отзывается — пропустить.',q:'обратные разведения в тренажере бабочка задняя дельта техника'},
-{id:'row',name:'Горизонтальная тяга с упором грудью',tags:['Ср','Жена'],dose:['Он, Ср: можно вместо австралийских, 2 × 10–12','Жена: вместо верхнего блока, если тот отдаёт в шею, с теми же подходами'],
+{id:'row',name:'Горизонтальная тяга с упором грудью',
  P0:{t:178,a1:88,r1:88,l1:90,s1:0,pin:['p',95,140]},P1:{t:178,a1:-35,r1:80,l1:90,s1:0,pin:['p',95,140]},
  eq:(a,b)=>`<rect class="eqf" x="103" y="90" width="9" height="40" rx="3"/><path class="eq" d="M107 130V148M80 148H118M100 148V172"/>`+handles(a,b)+F,ar:arr(150,78,122,78),
  steps:['Настрой сиденье и упор: грудь плотно к подушке, стопы на полу.','Возьми ручки на прямых руках, взгляд вперёд.','Сначала сведи лопатки, потом тяни локти назад до удобной амплитуды. Плечи не поднимай.','Плавно верни руки вперёд.'],
@@ -291,22 +316,182 @@ function card(e){
   let body;
   if(e.raw)body=e.raw;else{const a=e.P0?pose(e.P0):null,b=pose(e.P1);body=`${e.eq(a,b)}${a?man(a,'g0'):''}${man(b,'g1')}${e.ar}`;}
   const svg=`<svg viewBox="0 0 240 180" role="img" aria-label="${e.name}: схема движения">${body}</svg>`;
-  return `<article class="card" data-tags="${e.tags.join(' ')}" id="${e.id}"><div class="pic">${svg}</div><div class="txt"><h3>${e.name}</h3>${e.sub?`<p class="sub">${e.sub}</p>`:''}<p class="dose">${e.dose.map(d=>`<span>${d}</span>`).join('')}</p><ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol><p class="err"><b>Частые ошибки:</b> ${e.err}</p>${e.note?`<p class="note">${e.note}</p>`:''}<p class="vid">Видео: <a href="https://www.youtube.com/results?search_query=${enc(e.q)}" target="_blank" rel="noopener">YouTube</a> · <a href="https://rutube.ru/search/?query=${enc(e.q)}" target="_blank" rel="noopener">Rutube</a></p></div></article>`;
+  return `<article class="card" id="${e.id}"><div class="pic">${svg}</div><div class="txt"><h3>${e.name}</h3>${e.sub?`<p class="sub">${e.sub}</p>`:''}<ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol><p class="err"><b>Частые ошибки:</b> ${e.err}</p>${e.note?`<p class="note">${e.note}</p>`:''}<p class="vid">Поиск видео · <a href="https://www.youtube.com/results?search_query=${enc(e.q)}" target="_blank" rel="noopener">YouTube</a> · <a href="https://rutube.ru/search/?query=${enc(e.q)}" target="_blank" rel="noopener">Rutube</a></p></div></article>`;
 }
-const grid=document.getElementById('grid'),count=document.getElementById('count'),chips=document.getElementById('chips');
-grid.innerHTML=EX.map(card).join('');
-const word=n=>n%10===1&&n%100!==11?'упражнение':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'упражнения':'упражнений');
-function apply(f){
-  let n=0;
-  for(const c of grid.children){const on=f==='all'||c.dataset.tags.split(' ').includes(f);c.hidden=!on;if(on)n++;}
-  for(const b of chips.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.f===f));
-  count.textContent=n+' '+word(n);
-  try{localStorage.setItem('tech-filter',f)}catch(_){}
+const days=[
+ {key:'tue',day:'Вторник',short:'Вт',time:'50–60',focus:'Турник и брусья',intro:'Начни со строгих подтягиваний. На пятой станции выбери перехваты или вис. Если хват уже устал, пропусти её.',rows:[
+ ['pullup','3 × 6–9','','Без рывка. Если не хватает запаса, добавь помощь гравитрона.'],
+ ['gravitron','3 × 6–10','','Подбери противовес пробным подходом. Если помощь уже не нужна, переходи на обычные брусья.','dips'],
+ ['bulgarian','2 × 8–10','','На каждую ногу. Начни без веса, держись за стойку. Проще сделать шаг назад.','lunge'],
+ ['aussie','2 × 8–12','','Чем ниже надёжно закреплённая перекладина, тем труднее. Держи корпус прямым.'],
+ ['traverse','2 × 4–6','','Переноси по одной руке, стопы на полу. Один перенос — один перехват. Вместо них можно висеть на двух руках по 10–20 с. Число подходов то же.','hang'],
+ ['sideplank','2 × 15–25 с','','На каждую сторону. Начни с колен, не провисай в талии.']
+ ]},
+ {key:'fri',day:'Пятница',short:'Пт',time:'55–65',focus:'Сила на тренажёрах',intro:'Все шесть упражнений вместе. Чередуйтесь на одной станции, меняйте вес и положение сиденья под себя.',rows:[
+ ['legpress','3 × 8–12','2 × 10–12','Опускайте платформу только пока таз прижат к спинке. Пятки остаются на платформе.'],
+ ['row','3 × 8–12','2 × 10–12','Грудь на подушке, взгляд вперёд. Ведите локти назад, не тяните плечи к ушам.'],
+ ['chestpress','3 × 8–12','2 × 8–12','Ручки на уровне середины груди. Спина на опоре, голову не выдвигайте.'],
+ ['curl','2 × 10–15','1 × 10–15','Совместите колени с осью тренажёра. Если тренажёра нет, сделайте мост с тем же числом повторов.','bridge'],
+ ['lateral','2 × 12–15','1 × 10–12','Сначала без веса. Поднимайте руки максимум до плеч. При дискомфорте в шее пропустите.'],
+ ['deadbug','2 × 6–8','1 × 5–8','На каждую сторону. Голова на коврике, поясница неподвижна. Проще касаться пола пяткой.']
+ ]},
+ {key:'sun',day:'Воскресенье',short:'Вс',time:'50–60',focus:'Сила и контроль',intro:'Только первая станция раздельная. Затем пять упражнений вместе. Если после пятницы восстановились не полностью, оставьте по одному лёгкому подходу.',rows:[
+ ['pullup','2 × 5–8','2 × 8–12','Ему — плавные подтягивания с запасом. Ей — верхний блок к груди. Если шее неудобно, подойдёт тяга с упором грудью без боли.','row','pulldown'],
+ ['lunge','2 × 8–12','2 × 6–10','На каждую ногу. Держитесь за стойку, начните без веса. Если трудно держать баланс, выберите жим ногами.','legpress'],
+ ['pushup','3 × 10–18','2 × 6–12','Ему — от пола с паузой внизу, ей — от устойчивой высокой опоры. Держите корпус прямым. Можно заменить жимом от груди 8–12 повторов за подход.','chestpress'],
+ ['bridge','2 × 12–15','1 × 10–15','Пауза 2 секунды вверху. Поднимайте таз без прогиба, не давите затылком в пол.'],
+ ['reverse','2 × 12–15','1 × 12–15','Лёгкий вес, грудь на опоре. При напряжении в шее или боли пропустите.'],
+ ['birddog','2 × 6–8','1 × 5–8','На каждую сторону. Удерживайте 2 секунды без поворота таза. Смотрите в пол.']
+ ]}
+];
+const byId=id=>document.getElementById(id);
+const exercise=id=>EX.find(e=>e.id===id);
+const name=id=>exercise(id).name;
+const legend='<p class="small">Серый силуэт показывает начало движения, оранжевый — конец или удержание.</p>';
+const drawing=`<svg viewBox="0 0 200 170" aria-hidden="true">
+<g fill="none" stroke="#fc8d48" stroke-width="1.6"><circle cx="98" cy="85" r="80"/><circle cx="98" cy="85" r="71"/><circle cx="98" cy="85" r="62"/></g>
+<g fill="#172725"><rect x="3" y="77" width="192" height="16" rx="6"/><rect x="16" y="50" width="21" height="70" rx="6"/><rect x="40" y="33" width="25" height="104" rx="7"/><rect x="133" y="33" width="25" height="104" rx="7"/><rect x="161" y="50" width="21" height="70" rx="6"/></g>
+<path d="M47 42V74M140 42V74M23 58V70M168 58V70M74 82H124" style="stroke:#9bb3a0;stroke-width:3"/>
+<path d="M102 32L92 49H105L96 64L117 43H104L111 32Z" style="fill:#fff6d8"/></svg>`;
+const date=()=>new Date().toLocaleDateString('sv-SE');
+const defaultDay=()=>[2,0,0,1,1,1,2][new Date().getDay()];
+const memory={};
+function get(k){
+ try{return localStorage.getItem('v3:'+k)??memory[k]??''}catch{return memory[k]||''}
 }
-chips.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)apply(b.dataset.f)});
-let start='all';try{start=localStorage.getItem('tech-filter')||'all'}catch(_){}
-if(!chips.querySelector(`[data-f="${start}"]`))start='all';
-apply(start);
+function save(k,v){
+ memory[k]=v;
+ try{localStorage.setItem('v3:'+k,v)}catch{byId('privacy').textContent='Браузер заблокировал сохранение. Записи доступны только пока страница открыта.'}
+}
+let d=days.find(x=>x.key===location.hash.slice(1))||days[defaultDay()],today=date();
+const modes=['Первые занятия','Основной объём'];
+const cap=[[3,2,2,2,1,2],[2,2,2,1,1,1],[2,2,2,1,1,1]];
+const people=['Он','Она'];
+function dose(day,i,p,full){
+ const str=day.rows[i][p+1];
+ if(!str||full)return str;
+ return Math.min(Number(str[0]),p?(i<2?2:1):cap[days.indexOf(day)][i])+str.slice(1);
+}
+function rowTitle(row){return row[5]?'Подтягивания и тяга блока':name(row[0])}
+const hero=day=>`<div class="hero">${drawing}<div><div class="kicker">${day===days[0]?'Соло':'Вместе'} · ${day.time} мин</div><h1>${day.focus}</h1><p>${day.day} · 6 упражнений</p></div></div><p class="intro">${day.intro}</p>`;
+function guide(day){
+ return `<details class="panel"><summary>Разминка и отдых</summary>
+ <p>5–7 минут ходьбы или велосипеда, затем 1–2 лёгких подхода первого упражнения. На новом тренажёре сначала проверьте настройки с небольшим весом. Разминку не отмечайте.</p>
+ <p>Между своими подходами отдыхайте около 2 минут на первых трёх упражнениях, 60–90 секунд на остальных. При необходимости отдыхайте дольше.${day===days[0]?' На турнике можно до 3 минут.':' Время подхода партнёра входит в отдых.'}</p>
+ <p>Если есть время, завершите занятие 5–10 минутами спокойной ходьбы. При нехватке времени уберите пятую станцию.</p></details>`;
+}
+const key=(i,p)=>d.key+'-'+i+'-'+p;
+function line(r,i,p){
+ const base=get(d.key+'mode'+p)==='1';
+ const different=dose(d,i,p,true)!==dose(d,i,p,false);
+ const full=base||!!get(key(i,p)+'extra');
+ const value=dose(d,i,p,full);
+ if(!value)return '';
+ const id=key(i,p);
+ return (r[5]?`<b>${name(p?r[5]:r[0])}</b>`:'')+`<div class="row"><span class="label ${p?'she':''}">${people[p]}</span><span class="dose">${value}</span><div class="sets">${Array.from({length:Number(value[0])},(_,n)=>{
+ const k=id+'-'+n;
+ return `<button class="set" data-k="${k}" data-n="${n+1}" aria-label="${people[p]}, ${name(p&&r[5]||r[0])}, подход ${n+1}" aria-pressed="${get(k)===today}">${get(k)===today?'✓':n+1}</button>`
+ }).join('')}${different&&!full?'<button class="setPlus" aria-label="Добавить подход" data-extra="'+id+'">+</button>':''}</div></div>`;
+}
+function station(r,i){
+ return `<article class="station"><div class="title"><span class="num">0${i+1}</span><h3>${rowTitle(r)}</h3></div><p class="hint">${r[3]}</p>
+ ${line(r,i,0)}${line(r,i,1)}
+ <div class="tools"><button data-tech="${i}">Схема и техника</button><button data-note="${i}" aria-expanded="false">Записать вес</button></div>
+ <div id="note${i}" hidden><p class="small">Последняя запись для этого дня недели. Обновите вес, повторы или настройки.</p>
+ ${people.map((who,p)=>r[p+1]?`<label>${who}<input maxlength="140" autocomplete="off" data-log="${key(i,p)}log" placeholder="Вес, повторы, запас"></label>`:'').join('')}</div></article>`
+}
+function update(){
+ const sets=[...document.querySelectorAll('.set')];
+ const done=b=>b.getAttribute('aria-pressed')==='true';
+ const n=sets.filter(done).length;
+ byId('progress').textContent=n+' из '+sets.length;
+ byId('fill').style.width=100*n/sets.length+'%';
+ document.querySelectorAll('.station').forEach(s=>s.classList.toggle('done',[...s.querySelectorAll('.set')].every(done)));
+}
+function render(){
+ document.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.day===d.key));
+ byId('day').innerHTML=hero(d)+guide(d)+
+ people.slice(0,d===days[0]?1:2).map((who,p)=>`<div class="switch" role="group" aria-label="Объём · ${who}"><span class="label ${p?'she':''}" style="align-self:center">${who}</span>${modes.map((t,j)=>`<button data-person="${p}" data-mode="${j}" aria-pressed="${Number(get(d.key+'mode'+p))===j}">${t}</button>`).join('')}</div>`).join('')+
+ `<p class="small">Сначала оставляйте 3–4 повтора в запасе, затем <span style="white-space:nowrap">2–3.</span> При боли остановитесь. <a href="#rules" id="more">Как прибавлять</a></p>
+ <div class="meter"><span>Выполнено подходов</span><span aria-live="polite" id="progress"></span></div><div class="track"><div class="fill" id="fill"></div></div>
+ ${d.rows.map(station).join('')}
+ <div class="line end"><b>5–10 мин ходьбы по желанию</b><button class="reset" id="reset">Сбросить отметки</button></div>`;
+ document.querySelectorAll('[data-log]').forEach(input=>{
+ input.value=get(input.dataset.log);
+ if(input.value)input.closest('article').querySelector('[data-note]').textContent='Вес и повторы •';
+ });
+ update();
+}
+const modal=byId('modal');
+function openPanel(title,body,back=false){
+ byId('back').hidden=!back;
+ byId('heading').textContent=title;
+ byId('content').innerHTML=body;
+ if(!modal.open)modal.showModal();
+ modal.scrollTop=0;
+}
+function library(){
+ openPanel('Все упражнения',[...EX].sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(e=>`<button class="libraryItem" data-lib="${e.id}">${e.name}</button>`).join(''));
+}
+document.addEventListener('input',ev=>{
+ const el=ev.target;
+ if(!el.dataset.log)return;
+ save(el.dataset.log,el.value);
+ el.closest('article').querySelector('[data-note]').textContent=[...el.closest('article').querySelectorAll('input')].some(x=>x.value)?'Вес и повторы •':'Записать вес';
+});
+document.addEventListener('click',ev=>{
+ if(ev.target.id==='more'){
+ ev.preventDefault();const rule=byId('rules').querySelector('details');rule.open=true;rule.scrollIntoView();return;
+ }
+ const b=ev.target.closest('button');
+ if(!b)return;
+ const x=b.dataset;
+ if(x.day){
+ d=days.find(a=>a.key===x.day);
+ history.replaceState(null,'','#'+d.key);
+ render();window.scrollTo(0,0)
+ }else if(x.mode){
+ d.rows.forEach((_,i)=>save(key(i,x.person)+'extra',''));
+ save(d.key+'mode'+x.person,x.mode);render()
+ }else if(x.extra){
+ save(x.extra+'extra','1');render()
+ }
+ else if(x.k){
+ const checked=b.getAttribute('aria-pressed')!=='true';
+ save(x.k,checked?today:'');b.setAttribute('aria-pressed',checked);b.textContent=checked?'✓':x.n;update()
+ }else if(x.note){
+ const field=byId('note'+x.note);field.hidden=!field.hidden;b.setAttribute('aria-expanded',!field.hidden);
+ }else if(x.tech){
+ const r=d.rows[x.tech];
+ openPanel('Техника',legend+[r[0],r[5],r[4]].filter(Boolean).map(id=>card(exercise(id))).join(''));
+ }else if(x.lib)openPanel('Техника',legend+card(exercise(x.lib)),true);
+ else if(b.id==='all'||b.id==='back')library();
+ else if(b.id==='close')modal.close();
+ else if(b.id==='reset'&&confirm('Снять отметки за этот день для всех? Записи останутся.')){
+ d.rows.forEach((r,i)=>people.forEach((_,p)=>{for(let n=0;n<Number(r[p+1][0]);n++)save(key(i,p)+'-'+n,'')}));
+ render()
+ }
+});
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden&&today!==date()){today=date();modal.close();d=days[defaultDay()];history.replaceState(null,'',location.pathname);render();window.scrollTo(0,0)}
+});
+function offline(){
+ document.querySelector('nav').remove();
+ byId('modal').remove();
+ byId('all').remove();
+ byId('privacy').remove();
+ const toc=days.map(a=>'<a href="#'+a.key+'">'+a.day+'</a>').join(' · ');
+ byId('day').innerHTML='<p class="intro">Офлайн-версия от 18.12.2026</p>'+toc+
+ '<p class="intro">Слева от стрелки указаны первые занятия, справа — основной объём. Сначала держите в запасе 3–4 повтора, затем 2–3. При боли остановитесь. Переходите постепенно, по одному подходу.</p>'+
+ days.map(a=>'<section id="'+a.key+'">'+hero(a)+guide(a)+a.rows.map((r,i)=>
+ '<article class="station"><h3>'+(i+1)+'. '+rowTitle(r)+'</h3><p class="hint">'+r[3]+'</p>'+
+ people.map((who,p)=>r[p+1]?'<p><b>'+who+' · '+(p&&r[5]?name(r[5])+' · ':'')+dose(a,i,p,false)+' → '+dose(a,i,p,true)+'</b></p>':'').join('')+
+ '<p class="intro">'+[r[0],r[5],r[4]].filter(Boolean).map(id=>'<a href="#'+id+'">'+name(id)+'</a>').join(' · ')+'</p></article>').join('')+toc+'</section>').join('');
+ document.querySelectorAll('details').forEach(el=>el.open=true);
+ byId('rules').insertAdjacentHTML('afterend',legend+EX.map(e=>card(e)+toc).join(''));
+ document.querySelectorAll('script').forEach(el=>el.remove());
+}
+if(location.hash==='#offline')offline();else render();
 }
 </script>
 </body>
